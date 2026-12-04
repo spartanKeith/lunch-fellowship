@@ -221,14 +221,12 @@ $("form").addEventListener("submit",ev=>{
   const doc={topic:CURRENT.topic,date,taker,count:list.length,members:list,prayer:$("prayer").value.trim(),notes:$("notes").value.trim()};
   $("save").disabled=true;$("save").textContent="Saving…";
   const done=()=>{$("save").disabled=false;$("save").textContent="Save minutes"};
-  fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(doc)})
-    .then(r=>r.json())
-    .then(res=>{
-      if(!res||!res.ok)throw new Error(res&&res.error||"Save failed");
+  fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(doc)})
+    .then(()=>{
       try{localStorage.removeItem("minutesDraft2")}catch(e){}
       toast("Saved! Salamat 🎄");resetForm();window.scrollTo({top:0,behavior:"smooth"});done();
     })
-    .catch(err=>{toast("Couldn't save: "+(err&&err.message?err.message:"check your internet and try again"),true);done()});
+    .catch(err=>{toast("Couldn't save: check your internet and try again",true);done()});
 });
 }
 </script>
