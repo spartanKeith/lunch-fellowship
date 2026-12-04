@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunch Fellowship Minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, practical fellowship notebook for the Christmas season.
+   IDEA: a shared minutes book; each small group writes one page after lunch.
+   PICTURE: the form itself as a ruled page, the groups' entries as a stack of cards.
+   COLOUR and TYPE: pine green band, cream paper, berry red + gold accents; DM Serif Display + Outfit.
+   LAYOUT: one centered form column; sticky save bar on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#F4EEE2,#0C1C15);--paper:light-dark(#FFFDF8,#132820);--field:light-dark(#FFFFFF,#0F2219);--ink:light-dark(#1B2A22,#EEF2EC);--muted:light-dark(#56665C,#A9BBB0);--line:light-dark(#E2D9C6,#284434);--soft:light-dark(#F7F1E4,#183126);--pine:#164532;--berry:light-dark(#B3261E,#F0726A);--onberry:light-dark(#FFFFFF,#2A0705);--gold:#E2B13C;--focus:light-dark(#1D5BD8,#8FB3FF);--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pine);color:#F6F1E6;position:relative;overflow:hidden;padding-block:clamp(22px,4vw,44px) clamp(20px,3vw,36px)}
+header .wrap{position:relative;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--gold)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+header h1{font-size:clamp(32px,5vw,52px);margin-top:6px}
+header h1 em{color:var(--gold)}
+header p{margin:8px 0 0;color:#CFE0D6;max-width:52ch;font-size:15px}
+.hcards{display:flex;gap:10px;flex-wrap:wrap}
+.hc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px}
+.hc b{display:block;font-size:13px;color:var(--gold);font-weight:600}
+.hc span{font-size:15px}
+.hc small{display:block;font-size:12px;color:#CFE0D6;margin-top:4px}
+.hc.big span{font-family:"DM Serif Display",serif;font-size:30px;line-height:1}
+.brand{display:flex;align-items:center;gap:18px}
+.logo{flex:none;width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);display:grid;place-items:center}
+.logo img{width:100%;height:100%;object-fit:contain;filter:invert(1)}
+@media(max-width:420px){.brand{align-items:flex-start}}
+.flake{position:absolute;right:-40px;top:-50px;opacity:.16;pointer-events:none}
+@media(max-width:600px){.hcards{width:100%}.hc{flex:1 1 auto}.hc.topic{flex-basis:100%}}
+</style>
+<header>
+<svg class="flake" aria-hidden="true" width="280" height="280" viewBox="0 0 24 24" fill="none" stroke="#E2B13C" stroke-width="1"><path d="M12 2 V22 M3.3 7 L20.7 17 M3.3 17 L20.7 7 M9 3.5 L12 6 L15 3.5 M9 20.5 L12 18 L15 20.5"/></svg>
+<div class="wrap">
+<div class="brand">
+<span class="logo"><img src="logo.png" alt="Spartan BTY Inc."></span>
+<div>
+<span class="kicker"><i></i>Spartan BTY · Lunch Fellowship</span>
+<h1>Fellowship <em>Minutes</em></h1>
+<p>One minute-taker per group fills this in after lunch.</p>
+</div>
+</div>
+</div>
+</header>
+
+
+<style>
+main{max-width:680px;padding-block:clamp(20px,3vw,40px) 60px}
+@media(max-width:900px){main{padding-bottom:110px}}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.05)}
+form{padding:clamp(18px,3vw,26px)}
+.fhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+form h2{font-size:clamp(26px,3vw,30px)}
+.hint{color:var(--muted);font-size:14px;margin:0 0 6px}
+fieldset{border:0;margin:0;padding:16px 0 4px;border-top:1px dashed var(--line)}
+fieldset:first-of-type{border-top:0}
+legend{font-weight:700;font-size:13px;color:var(--berry);padding:0;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+legend::before{content:"";width:18px;height:2px;background:var(--berry)}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.f label{font-weight:600;font-size:15px}
+.f label .req{color:var(--berry)}
+.f small{color:var(--muted);font-size:13px;line-height:1.4;background:var(--soft);border-radius:8px;padding:6px 10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,170px);gap:12px}
+@media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
+input,textarea,select{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);font-size:16px;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--pine)}
+.invalid{border-color:var(--berry)!important}
+textarea{min-height:80px;resize:vertical;line-height:1.5}
+.topicbox{background:var(--pine);color:#F6F1E6;border-radius:12px;padding:12px 14px;margin:8px 0 4px;display:flex;flex-direction:column;gap:2px}
+.topicbox span{font-size:13px;font-weight:600;color:var(--gold)}
+.topicbox b{font-weight:600;font-size:16px;line-height:1.35}
+.stepper{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
+.stepper input{text-align:center;font-weight:700;font-size:18px}
+.sbtn{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-size:22px;font-weight:700}
+.qlist{display:grid;gap:6px;margin-bottom:14px}
+.qlist div{font-size:13px;line-height:1.4;color:var(--muted);background:var(--soft);border-radius:8px;padding:6px 10px}
+.mbox{display:grid;gap:14px}
+.member{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--field)}
+.mhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mnum{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--pine);color:#F6F1E6;font-weight:700}
+.mhead input{flex:1}
+.member .f{margin-bottom:10px}
+.member .f:last-child{margin-bottom:0}
+.member textarea{min-height:64px}
+.qnum{display:inline-grid;place-items:center;background:var(--berry);color:var(--onberry);border-radius:7px;min-width:28px;height:22px;font-size:12px;margin-right:6px;vertical-align:1px}
+.savebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:8px}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:0;font-weight:600}
+.primary{background:var(--berry);color:var(--onberry)}
+.primary:disabled{opacity:.6}
+.ghost{background:transparent;border:1.5px solid var(--line)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px;padding:0 4px;font-size:14px}
+@media(max-width:900px){.savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.08)}.savebar .primary{flex:1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:50;transition:.25s;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--berry);color:var(--onberry)}
+@media(max-width:900px){.toast{bottom:92px}}
+</style>
+<main class="wrap" id="app" data-view="write">
+<div class="formcol">
+<form id="form" class="paper" novalidate>
+<div class="fhead"><div><h2>Add your group's minutes</h2><p class="hint">Fields marked <span style="color:var(--berry)">*</span> are required.</p></div></div>
+<div class="topicbox"><span>Topic</span><b id="topicView"></b></div>
+<fieldset><legend>Group details</legend>
+<div class="row2">
+<div class="f"><label for="taker">Minute-taker <span class="req">*</span></label><input id="taker" required autocomplete="name" placeholder="Who is writing these minutes?"></div>
+<div class="f"><label for="date">Date <span class="req">*</span></label><input id="date" type="date" required></div>
+</div>
+<div class="f"><label for="count">Number of members present <span class="req">*</span></label>
+<div class="stepper"><button type="button" class="sbtn" id="minus" aria-label="One less member">−</button><input id="count" type="number" inputmode="numeric" min="1" max="30" required><button type="button" class="sbtn" id="plus" aria-label="One more member">+</button></div>
+<small>A sharing card appears below for each member.</small></div>
+</fieldset>
+<fieldset><legend>Sharing per member</legend>
+<div class="qlist" id="qlist"></div>
+<div id="memberBox" class="mbox"></div>
+</fieldset>
+<fieldset><legend>Prayer &amp; notes</legend>
+<div class="f"><label for="prayer">Prayer requests</label><textarea id="prayer" rows="3" placeholder="e.g. Juan – healing for his mom; Ana – wisdom for a new role"></textarea></div>
+<div class="f"><label for="notes">Other notes</label><textarea id="notes" rows="2" placeholder="Anything else worth noting, like follow-ups or announcements"></textarea></div>
+</fieldset>
+<div class="savebar">
+<button class="btn primary" id="save" type="submit">Save minutes</button>
+<button class="link" id="clear" type="button">Clear form</button>
+</div>
+</form>
+</div>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const CURRENT = {
+  topic: "What are the important things this Christmas season? (Luke 2:1–14)",
+  q: [
+    "The Saviour: In the Christmas rush at work and at home, where does Jesus fit in your schedule?",
+    "Salvation: Who in your family or on your team needs to know Jesus this Christmas?",
+    "Sharing: What blessing can you share this season with a workmate, a family member, or someone in need?"
+  ]
+};
+const MAX=30;
+const $ = id => document.getElementById(id);
+let db=null, me=null, members=[{name:"",q:["","",""]}];
+
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function el(tag,attrs,text){const e=document.createElement(tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+let tt;function toast(t,err){const x=$("toast");x.textContent=t;x.className="toast show"+(err?" err":"");clearTimeout(tt);tt=setTimeout(()=>x.className="toast"+(err?" err":""),2800)}
+
+$("topicView").textContent=CURRENT.topic;
+CURRENT.q.forEach((q,i)=>$("qlist").appendChild(el("div",null,"Q"+(i+1)+" · "+q)));
+const short=CURRENT.q.map(q=>q.split(":")[0]);
+
+function buildMembers(){
+  const box=$("memberBox");box.textContent="";
+  members.forEach((m,i)=>{
+    const card=el("div",{class:"member"});
+    const h=el("div",{class:"mhead"});
+    h.appendChild(el("span",{class:"mnum","aria-hidden":"true"},String(i+1)));
+    const nm=el("input",{id:"m"+i+"n","aria-label":"Member "+(i+1)+" name",placeholder:"Member "+(i+1)+" name",autocomplete:"off"});
+    nm.value=m.name;nm.addEventListener("input",()=>{m.name=nm.value;saveDraft()});
+    h.appendChild(nm);card.appendChild(h);
+    [0,1,2].forEach(k=>{
+      const f=el("div",{class:"f"});
+      const lb=el("label",{for:"m"+i+"q"+k});const qn=el("span",{class:"qnum"},"Q"+(k+1));lb.append(qn,document.createTextNode(short[k]));
+      const ta=el("textarea",{id:"m"+i+"q"+k,rows:"2",placeholder:"What did they share?"});ta.value=m.q[k];ta.addEventListener("input",()=>{m.q[k]=ta.value;saveDraft()});
+      f.append(lb,ta);card.appendChild(f);
+    });
+    box.appendChild(card);
+  });
+}
+function setCount(n,focusNew){
+  n=Math.max(1,Math.min(MAX,parseInt(n,10)||1));
+  const before=members.length;
+  while(members.length<n)members.push({name:"",q:["","",""]});
+  if(members.length>n){
+    const lost=members.slice(n).some(m=>m.name.trim()||m.q.some(x=>x.trim()));
+    if(lost&&!confirmTrim){confirmTrim=true;toast("Tap − again to remove members with answers",true);$("count").value=members.length;setTimeout(()=>confirmTrim=false,3000);return}
+    members.length=n;confirmTrim=false;
+  }
+  $("count").value=n;buildMembers();saveDraft();
+  if(focusNew&&n>before){const x=$("m"+(n-1)+"n");x&&x.focus({preventScroll:true});x&&x.scrollIntoView({behavior:"smooth",block:"center"})}
+}
+let confirmTrim=false;
+$("plus").onclick=()=>setCount(members.length+1,true);
+$("minus").onclick=()=>setCount(members.length-1);
+$("count").addEventListener("change",()=>setCount($("count").value));
+
+function saveDraft(){try{localStorage.setItem("minutesDraft2",JSON.stringify({taker:$("taker").value,date:$("date").value,prayer:$("prayer").value,notes:$("notes").value,members}))}catch(e){}}
+["taker","date","prayer","notes"].forEach(id=>$(id).addEventListener("input",()=>{$(id).classList.remove("invalid");saveDraft()}));
+
+function resetForm(){["taker","prayer","notes"].forEach(f=>{$(f).value="";$(f).classList.remove("invalid")});$("date").value=today();members=[{name:"",q:["","",""]}];$("count").value=1;buildMembers()}
+resetForm();
+try{const d=JSON.parse(localStorage.getItem("minutesDraft2")||"null");if(d){["taker","date","prayer","notes"].forEach(f=>{if(d[f])$(f).value=d[f]});if(Array.isArray(d.members)&&d.members.length){members=d.members.slice(0,MAX).map(m=>({name:String(m.name||""),q:[0,1,2].map(k=>String((m.q||[])[k]||""))}));$("count").value=members.length;buildMembers()}}}catch(e){}
+$("clear").onclick=()=>{resetForm();try{localStorage.removeItem("minutesDraft2")}catch(e){}toast("Form cleared")};
+
+
+$("form").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  if(!db){toast("Saving needs the page open on claude.ai while signed in",true);return}
+  const taker=$("taker").value.trim(),date=$("date").value;
+  const miss=[!taker&&"taker",!date&&"date"].filter(Boolean);
+  if(miss.length){miss.forEach(f=>$(f).classList.add("invalid"));$(miss[0]).focus();toast("Please fill in the minute-taker and date",true);return}
+  const list=members.map((m,i)=>({name:m.name.trim()||"Member "+(i+1),q1:m.q[0].trim(),q2:m.q[1].trim(),q3:m.q[2].trim()}));
+  const doc={topic:CURRENT.topic,date,taker,count:list.length,members:list,prayer:$("prayer").value.trim(),notes:$("notes").value.trim(),author:me||null,created:Date.now()};
+  $("save").disabled=true;$("save").textContent="Saving…";
+  try{
+    await db.collection("minutes").add(doc);
+    try{localStorage.removeItem("minutesDraft2")}catch(e){}
+    toast("Saved! Salamat 🎄");resetForm();window.scrollTo({top:0,behavior:"smooth"});
+  }catch(err){
+    toast(err&&err.code==="quota_exceeded"?"The minutes book is full — ask the owner to clear old entries":"Couldn't save — you may need Contributor access",true);
+  }finally{$("save").disabled=false;$("save").textContent="Save minutes"}
+});
+
+(async()=>{
+  let user=null;
+  try{user=await claude.use("user")}catch(e){}
+  try{if(user)me=await user.id()}catch(e){}
+  try{db=await claude.use("db")}catch(e){}
+  if(!db){toast("Saving needs the page open on claude.ai while signed in",true);return}
+})();
+}
+</script>
+</body>
+</html>
