@@ -358,7 +358,7 @@ function combo(input,exclude){
     else if(e.key==="Escape"){close()}
   });
 }
-combo($("taker"),()=>new Set(members.map(x=>x.name.trim()).filter(Boolean)));
+combo($("taker"));
 let tt;function toast(t,err){const x=$("toast");x.textContent=t;x.className="toast show"+(err?" err":"");clearTimeout(tt);tt=setTimeout(()=>x.className="toast"+(err?" err":""),2800)}
 
 $("topicView").textContent=CURRENT.topic;
@@ -373,7 +373,7 @@ function buildMembers(){
     h.appendChild(el("span",{class:"mnum","aria-hidden":"true"},String(i+1)));
     const nm=el("input",{id:"m"+i+"n","aria-label":"Member "+(i+1)+" name",placeholder:"Type or pick member "+(i+1),autocomplete:"off"});
     nm.value=m.name;nm.addEventListener("input",()=>{m.name=nm.value;saveDraft()});
-    h.appendChild(nm);combo(nm,()=>new Set(members.filter(x=>x!==m).map(x=>x.name.trim()).concat($("taker").value.trim()).filter(Boolean)));card.appendChild(h);
+    h.appendChild(nm);combo(nm,()=>new Set(members.filter(x=>x!==m).map(x=>x.name.trim()).filter(Boolean)));card.appendChild(h);
     [0,1,2].forEach(k=>{
       const f=el("div",{class:"f"});
       const lb=el("label",{for:"m"+i+"q"+k});const qn=el("span",{class:"qnum"},"Q"+(k+1));lb.append(qn,document.createTextNode(short[k]));
