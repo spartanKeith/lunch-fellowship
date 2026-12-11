@@ -51,7 +51,7 @@ header .wrap{position:relative;display:flex;flex-wrap:wrap;gap:16px 40px;align-i
 @keyframes march{from{transform:translateX(-140px)}to{transform:translateX(105vw)}}
 @keyframes hop{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 @keyframes leg{from{transform:translateX(-1px)}to{transform:translateX(1px)}}
-.ginger{position:absolute;right:clamp(210px,20vw,290px);bottom:-1px;width:clamp(70px,7vw,100px);height:auto;pointer-events:none;z-index:0}
+.ginger{position:absolute;right:clamp(225px,22vw,300px);bottom:-1px;width:clamp(70px,7vw,100px);height:auto;pointer-events:none;z-index:0}
 .ginger .smoke circle{animation:smoke 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
 .ginger .smoke circle:nth-child(2){animation-delay:1s}.ginger .smoke circle:nth-child(3){animation-delay:2s}
 @keyframes smoke{0%{opacity:0;transform:translateY(8px) scale(.5)}30%{opacity:.8}100%{opacity:0;transform:translateY(-8px) scale(1.3)}}
@@ -60,25 +60,21 @@ header .wrap{position:relative;display:flex;flex-wrap:wrap;gap:16px 40px;align-i
 .snowman{cursor:grab;touch-action:none;pointer-events:auto!important;z-index:2!important;user-select:none;-webkit-user-select:none}
 .snowman.dragging{cursor:grabbing;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
 .snowman.dragging .wave{animation-duration:.35s}
-.snowman{position:absolute;right:clamp(130px,13vw,190px);bottom:-2px;width:clamp(52px,5vw,72px);height:auto;pointer-events:none;z-index:1}
+.snowman{position:absolute;right:clamp(150px,15vw,200px);bottom:-2px;width:clamp(52px,5vw,72px);height:auto;pointer-events:none;z-index:1}
 .snowman .wave{transform-origin:56px 58px;animation:wave 1.2s ease-in-out infinite alternate}
 @keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
-.giant{position:absolute;right:-14px;bottom:-30px;width:clamp(90px,9vw,124px);height:auto;pointer-events:none;z-index:1;animation:peek 9s ease-in-out infinite}
-.giant .paw{transform-origin:14px 80px;animation:wave 1s ease-in-out infinite alternate}
-@keyframes peek{0%,18%{transform:translate(70%,30%)}30%,72%{transform:translate(0,0)}85%,100%{transform:translate(70%,30%)}}
-@media(max-width:600px){.ginger{display:none}.giant{display:none}.snowman{right:10px;width:44px}}
-@media (prefers-reduced-motion:reduce){.ginger .smoke{display:none}.ginger .win{animation:none}.snowfall,.elves{display:none}.giant,.snowman .wave,.giant .paw{animation:none}}
-.santa{position:absolute;top:2px;left:0;width:clamp(160px,15vw,230px);height:auto;pointer-events:none;z-index:0;opacity:.95;animation:sleigh 18s linear infinite;transform:translateX(-110%)}
-.santa .rd{animation:gallop .5s ease-in-out infinite alternate}
-.santa g:last-of-type > .rd{animation-delay:.25s}
-.santa .hoho{transform-box:fill-box;transform-origin:right bottom;animation:hoho 4.5s ease-in-out infinite}
-@keyframes hoho{0%,8%{opacity:0;transform:scale(.6)}14%,42%{opacity:1;transform:scale(1)}50%,100%{opacity:0;transform:scale(.6)}}
-.santa .sparkle{animation:twinkle .8s ease-in-out infinite alternate}
-@keyframes sleigh{0%{transform:translate(-110%,12px)}25%{transform:translate(28vw,0)}50%{transform:translate(56vw,10px)}75%{transform:translate(84vw,0)}100%{transform:translate(110vw,8px)}}
-@keyframes gallop{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.nativity{position:absolute;right:4px;bottom:-2px;width:clamp(130px,13vw,176px);height:auto;pointer-events:none;z-index:1}
+.nativity .star{transform-box:fill-box;transform-origin:center;animation:shine 2.4s ease-in-out infinite alternate}
+.nativity .rays{animation:twinkle 2.4s ease-in-out infinite alternate}
+.nativity .halo{animation:twinkle 1.8s ease-in-out infinite alternate}
+.nativity .ear{transform-box:fill-box;transform-origin:center bottom;animation:flick 3.2s ease-in-out infinite}
+@keyframes shine{from{transform:scale(.9);opacity:.75}to{transform:scale(1.08);opacity:1}}
+@keyframes flick{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-14deg)}92%{transform:rotate(6deg)}}
 @keyframes twinkle{from{opacity:.3}to{opacity:1}}
+
+@media(max-width:600px){.ginger{display:none}.snowman{right:120px;width:44px}.nativity{width:112px;right:2px}}
+@media (prefers-reduced-motion:reduce){.ginger .smoke{display:none}.ginger .win{animation:none}.snowfall,.elves{display:none}.snowman .wave,.nativity .star,.nativity .rays,.nativity .halo,.nativity .ear{animation:none}}
 header .wrap{z-index:1}
-@media (prefers-reduced-motion:reduce){.santa{animation:none;transform:none;left:auto;right:24px;top:10px}.santa .rd,.santa .sparkle,.santa .hoho{animation:none}}
 header h1{font-size:clamp(32px,5vw,52px);margin-top:6px}
 header h1 em{color:var(--gold)}
 header p{margin:8px 0 0;color:#CFE0D6;max-width:52ch;font-size:15px}
@@ -149,55 +145,51 @@ header p{margin:8px 0 0;color:#CFE0D6;max-width:52ch;font-size:15px}
 <path d="M14 60 L2 54 M6 56 L3 50" stroke="#8B5A3C" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <g class="wave"><path d="M56 58 L67 44 M64 48 L69 47" stroke="#8B5A3C" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
 </svg>
-<svg class="giant" aria-hidden="true" viewBox="0 0 110 130" width="110" height="130">
-<g fill="#F4F6F8"><circle cx="60" cy="70" r="46"/><circle cx="22" cy="60" r="12"/><circle cx="28" cy="38" r="12"/><circle cx="46" cy="24" r="13"/><circle cx="70" cy="22" r="13"/><circle cx="92" cy="34" r="12"/><circle cx="20" cy="84" r="12"/><circle cx="30" cy="106" r="13"/><circle cx="56" cy="116" r="14"/></g>
-<ellipse cx="58" cy="62" rx="26" ry="22" fill="#CFE2EE"/>
-<circle cx="48" cy="58" r="4.2" fill="#1B2A22"/><circle cx="68" cy="58" r="4.2" fill="#1B2A22"/><circle cx="49.4" cy="56.6" r="1.3" fill="#fff"/><circle cx="69.4" cy="56.6" r="1.3" fill="#fff"/>
-<ellipse cx="58" cy="66" rx="3.2" ry="2.4" fill="#6F8FA8"/><path d="M48 72 Q58 80 68 72" stroke="#1B2A22" stroke-width="2" fill="none" stroke-linecap="round"/>
-<circle cx="41" cy="68" r="3.4" fill="#F4A9B5" opacity=".7"/><circle cx="75" cy="68" r="3.4" fill="#F4A9B5" opacity=".7"/>
-<path d="M22 92 Q58 106 98 92 L98 101 Q58 115 22 101Z" fill="#E2B13C"/>
-<g class="paw"><circle cx="14" cy="76" r="11" fill="#F4F6F8"/><path d="M7 70 v-3 M12 68 v-4 M17 68 v-3" stroke="#CFE2EE" stroke-width="2.2" stroke-linecap="round"/></g>
-</svg>
-<svg class="santa" aria-hidden="true" viewBox="-40 0 330 80" width="330" height="80">
-<g class="sparkle"><circle cx="-30" cy="52" r="1.6" fill="#F6E3A1"/><circle cx="-18" cy="60" r="1.2" fill="#F6E3A1"/><circle cx="-34" cy="64" r="1" fill="#F6E3A1"/><circle cx="-8" cy="68" r="1.3" fill="#F6E3A1"/></g>
-<path d="M118 52 C150 46 190 44 214 46 M118 54 C160 54 230 52 262 50" stroke="#E2B13C" stroke-width="1.1" fill="none" opacity=".8"/>
-<!-- sleigh -->
-<path d="M8 72 C30 76 80 76 108 70 C116 68 120 62 116 58" stroke="#E2B13C" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M22 72 L26 64 M90 71 L86 64" stroke="#E2B13C" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M12 44 C12 40 16 38 20 40 L28 52 L96 52 C104 52 112 46 116 40 C120 46 118 58 108 64 L24 64 C16 64 12 58 12 44Z" fill="#B3261E"/>
-<path d="M28 52 L96 52" stroke="#E2B13C" stroke-width="2"/>
-<!-- gift sack -->
-<path d="M20 44 C16 30 28 24 36 30 C42 24 50 34 44 46Z" fill="#6E4A2E"/>
-<!-- santa -->
-<circle cx="66" cy="42" r="13" fill="#D1342F"/>
-<rect x="54" y="42" width="24" height="4" rx="1" fill="#1B2A22"/>
-<circle cx="66" cy="44" r="1.6" fill="#E2B13C"/>
-<circle cx="72" cy="24" r="7" fill="#F3C9A6"/>
-<path d="M65 26 C65 36 79 36 79 26 C77 31 67 31 65 26Z" fill="#F6F1E6"/>
-<path d="M64 21 C66 11 78 10 81 18 C84 22 86 26 88 25" stroke="#D1342F" stroke-width="7" fill="none" stroke-linecap="round"/>
-<path d="M64 20 L80 20" stroke="#F6F1E6" stroke-width="3.4" stroke-linecap="round"/>
-<circle cx="89" cy="26" r="3" fill="#F6F1E6"/>
-<path d="M76 40 C88 40 100 44 118 52" stroke="#D1342F" stroke-width="5" fill="none" stroke-linecap="round"/>
-<g class="hoho"><rect x="-40" y="0" width="92" height="26" rx="13" fill="#F6F1E6"/><path d="M40 22 L58 28 L32 25Z" fill="#F6F1E6"/><text x="6" y="18" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-size="16" font-weight="800" fill="#B3261E">Ho ho ho!</text></g>
-<!-- reindeer -->
-<g transform="translate(214 0)"><g class="rd">
-<path d="M14 24 C10 18 8 12 4 10 M8 15 L3 15 M14 24 C16 17 19 12 23 10 M19 15 L24 14" stroke="#C9A35A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-<ellipse cx="14" cy="30" rx="6" ry="5" fill="#8B5A3C"/>
-<circle cx="18" cy="29" r="1.8" fill="#D1495B"/>
-<circle cx="12.5" cy="28.5" r=".9" fill="#1B2A22"/>
-<path d="M12 34 C8 38 0 39 -12 38 C-20 37 -24 40 -24 44 C-24 48 -18 49 -10 49 L6 49 C11 49 14 44 12 34Z" fill="#8B5A3C"/>
-<path d="M-20 48 L-24 58 M-14 49 L-12 59 M0 49 L-3 59 M6 48 L9 58" stroke="#8B5A3C" stroke-width="2.6" stroke-linecap="round"/>
-<path d="M-24 44 L-29 41" stroke="#8B5A3C" stroke-width="2.4" stroke-linecap="round"/>
-</g></g>
-<g transform="translate(268 0)"><g class="rd">
-<path d="M14 24 C10 18 8 12 4 10 M8 15 L3 15 M14 24 C16 17 19 12 23 10 M19 15 L24 14" stroke="#C9A35A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-<ellipse cx="14" cy="30" rx="6" ry="5" fill="#8B5A3C"/>
-<circle cx="18" cy="29" r="1.8" fill="#D1495B"/>
-<circle cx="12.5" cy="28.5" r=".9" fill="#1B2A22"/>
-<path d="M12 34 C8 38 0 39 -12 38 C-20 37 -24 40 -24 44 C-24 48 -18 49 -10 49 L6 49 C11 49 14 44 12 34Z" fill="#8B5A3C"/>
-<path d="M-20 48 L-24 58 M-14 49 L-12 59 M0 49 L-3 59 M6 48 L9 58" stroke="#8B5A3C" stroke-width="2.6" stroke-linecap="round"/>
-<path d="M-24 44 L-29 41" stroke="#8B5A3C" stroke-width="2.4" stroke-linecap="round"/>
-</g></g>
+<svg class="nativity" aria-hidden="true" viewBox="0 -26 200 156" width="200" height="156">
+<circle class="rays" cx="105" cy="-11" r="15" fill="#F6E3A1" opacity=".25"/>
+<path class="star" d="M105 -24 L108.5 -14 L119 -13.5 L110.8 -7 L113.6 3.2 L105 -2.6 L96.4 3.2 L99.2 -7 L91 -13.5 L101.5 -14Z" fill="#F6D77A"/>
+<rect x="34" y="44" width="142" height="82" fill="#3E2A1A" opacity=".55"/>
+<path d="M18 48 L105 10 L192 48 L186 54 L105 19 L24 54Z" fill="#8B5A3C"/>
+<path d="M18 48 L105 10 L192 48" stroke="#A8744A" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="36" y="50" width="7" height="76" fill="#6E4A2E"/><rect x="167" y="50" width="7" height="76" fill="#6E4A2E"/>
+<path d="M0 122 Q50 116 100 121 Q150 116 200 122 L200 130 L0 130Z" fill="#C9A35A"/>
+<g>
+<path d="M14 92 Q8 100 10 110" stroke="#7D7873" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="30" cy="96" rx="19" ry="11" fill="#8E8A86"/>
+<rect x="15" y="102" width="5" height="21" rx="2" fill="#8E8A86"/><rect x="23" y="104" width="5" height="19" rx="2" fill="#7D7873"/>
+<rect x="36" y="104" width="5" height="19" rx="2" fill="#7D7873"/><rect x="42" y="102" width="5" height="21" rx="2" fill="#8E8A86"/>
+<ellipse class="ear" cx="50" cy="66" rx="2.4" ry="7.5" transform="rotate(-20 50 66)" fill="#7D7873"/>
+<ellipse class="ear" cx="55" cy="65" rx="2.4" ry="7.5" transform="rotate(12 55 65)" fill="#8E8A86"/>
+<path d="M40 92 L46 76 L56 76 L50 98Z" fill="#8E8A86"/>
+<ellipse cx="58" cy="80" rx="11" ry="6.5" transform="rotate(35 58 80)" fill="#8E8A86"/>
+<ellipse cx="64" cy="86" rx="5" ry="4.2" transform="rotate(35 64 86)" fill="#BDB8B2"/>
+<circle cx="55" cy="76" r="1.3" fill="#1B2A22"/>
+</g>
+<g>
+<path d="M66 124 Q66 92 80 80 Q94 92 96 124Z" fill="#2F6FB5"/>
+<path d="M71 77 Q80 62 89 77 L92 96 Q80 88 68 96Z" fill="#4A86C8"/>
+<circle cx="80" cy="76" r="6.2" fill="#E9B98F"/>
+<path d="M73 76 Q80 66 87 76" stroke="#F6F1E6" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M88 98 Q95 98 99 104" stroke="#E9B98F" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<path d="M99 112 L131 112 M101 112 L96 124 M129 112 L134 124 M104 112 L126 124 M126 112 L104 124" stroke="#6E4A2E" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M95 101 L135 101 L131 113 L99 113Z" fill="#8B5A3C"/>
+<path d="M97 101 l3 -4 l3 4 l4 -5 l3 5 l4 -4 l3 4 l4 -5 l3 5 l4 -4 l2 4" stroke="#E2B13C" stroke-width="1.6" fill="#E2B13C" stroke-linejoin="round"/>
+<circle class="halo" cx="106" cy="94" r="8" fill="none" stroke="#F6D77A" stroke-width="1.6"/>
+<ellipse cx="117" cy="95" rx="12" ry="5.5" fill="#F6F1E6"/>
+<circle cx="106" cy="94" r="4.6" fill="#E9B98F"/>
+</g>
+<g>
+<path d="M176 40 Q184 40 183 48 Q182 52 178 51" stroke="#6E4A2E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M176 42 L176 124" stroke="#6E4A2E" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M144 124 Q143 84 156 70 Q170 84 170 124Z" fill="#7A4B2A"/>
+<path d="M150 72 Q156 60 163 72 L166 86 Q156 80 147 86Z" fill="#C9A35A"/>
+<circle cx="156" cy="67" r="6.2" fill="#D9A47C"/>
+<path d="M150 69 Q156 80 162 69 Q156 73 150 69Z" fill="#5A3A22"/>
+<path d="M149 65 Q156 55 163 65" stroke="#C9A35A" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M166 92 Q172 90 176 88" stroke="#D9A47C" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+</g>
 </svg>
 <svg class="flake" aria-hidden="true" width="280" height="280" viewBox="0 0 24 24" fill="none" stroke="#E2B13C" stroke-width="1"><path d="M12 2 V22 M3.3 7 L20.7 17 M3.3 17 L20.7 7 M9 3.5 L12 6 L15 3.5 M9 20.5 L12 18 L15 20.5"/></svg>
 <div class="wrap">
